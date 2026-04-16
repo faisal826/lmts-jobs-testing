@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMT JOBS - Job Portal & Preparation Platform</title>
+    <meta name="description" content="Ultimate platform for tech job hunting, interview preparation, DSA practice, and company hiring processes.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo" data-view="home">LMT JOBS</div>
+        <nav>
+            <ul>
+                <li><a href="#" data-view="home" class="active">Home</a></li>
+                <li><a href="#" data-view="jobs">Job Portal</a></li>
+                <li><a href="#" data-view="prep">Preparation</a></li>
+                <li><a href="#" data-view="companies">Hiring Process</a></li>
+                <li><a href="#" data-view="dsa">DSA Sheet</a></li>
+                <li><button id="theme-toggle" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">☀️ Light Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home View -->
+        <section id="home" class="view active">
+            <div class="hero">
+                <h1>Your Career, Elevated.</h1>
+                <p>The all-in-one platform to find jobs, prepare for technical rounds, practice DSA, and master company hiring processes.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo('jobs')">Explore Jobs</button>
+                    <button class="btn btn-outline" onclick="navigateTo('dsa')">Start DSA Prep</button>
+                </div>
+            </div>
+            
+            <div class="grid" style="margin-top: 4rem;">
+                <div class="card">
+                    <div class="badge">Jobs</div>
+                    <h3>Latest Opportunities</h3>
+                    <p>Apply to top product and service based companies worldwide.</p>
+                    <button class="btn btn-outline" onclick="navigateTo('jobs')">View Portal</button>
+                </div>
+                <div class="card">
+                    <div class="badge">Study</div>
+                    <h3>Interview Prep Core</h3>
+                    <p>Ace your Aptitude, Technical, and HR rounds with curated notes.</p>
+                    <button class="btn btn-outline" onclick="navigateTo('prep')">Prepare</button>
+                </div>
+                <div class="card">
+                    <div class="badge">DSA</div>
+                    <h3>Dedicated DSA Sheet</h3>
+                    <p>Topic-wise curated list of standard interview problems.</p>
+                    <button class="btn btn-outline" onclick="navigateTo('dsa')">Solve Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Portal View -->
+        <section id="jobs" class="view">
+            <div class="section-title">
+                <h1>Job Opportunities</h1>
+                <p>Find your next big break in engineering, design, or product.</p>
+            </div>
+            
+            <div class="grid">
+                <!-- Job Cards -->
+                <div class="card">
+                    <div class="badge">SDE-1</div>
+                    <div class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Remote</div>
+                    <h3>Software Engineer, Frontend</h3>
+                    <p>Google • Full-time • React, TypeScript</p>
+                    <button class="btn btn-primary">Apply Now</button>
+                </div>
+                <div class="card">
+                    <div class="badge">SDE-2</div>
+                    <div class="badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">Hybrid</div>
+                    <h3>Backend Developer</h3>
+                    <p>Microsoft • Hyderabad • C#, Azure, SQL</p>
+                    <button class="btn btn-primary">Apply Now</button>
+                </div>
+                <div class="card">
+                    <div class="badge">Internship</div>
+                    <div class="badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">Remote</div>
+                    <h3>Data Science Intern</h3>
+                    <p>Amazon • 6 Months • Python, ML, AWS</p>
+                    <button class="btn btn-primary">Apply Now</button>
+                </div>
+                <div class="card">
+                    <div class="badge">MTS</div>
+                    <div class="badge" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">On-site</div>
+                    <h3>Member of Technical Staff</h3>
+                    <p>Salesforce • Bangalore • Java, Spring Boot</p>
+                    <button class="btn btn-primary">Apply Now</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preparation View -->
+        <section id="prep" class="view">
+            <div class="section-title">
+                <h1>Preparation Suites</h1>
+                <p>Comprehensive notes and practice materials for every interview round.</p>
+            </div>
+
+            <div class="prep-tabs">
+                <div class="prep-tab active" data-category="aptitude">Aptitude</div>
+                <div class="prep-tab" data-category="technical">Technical</div>
+                <div class="prep-tab" data-category="hr">HR & Soft Skills</div>
+            </div>
+
+            <div id="prep-aptitude" class="prep-content active">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Quantitative Aptitude</h3>
+                        <p>Time & Work, Probability, Permutation, Profit/Loss formulas and tricks.</p>
+                        <button class="btn btn-outline">Read Notes</button>
+                        <button class="btn btn-primary" style="margin-left: 0.5rem">Practice</button>
+                    </div>
+                    <div class="card">
+                        <h3>Logical Reasoning</h3>
+                        <p>Syllogism, Blood Relations, Number Series, and Puzzles.</p>
+                        <button class="btn btn-outline">Read Notes</button>
+                        <button class="btn btn-primary" style="margin-left: 0.5rem">Practice</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="prep-technical" class="prep-content">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Operating Systems</h3>
+                        <p>Deadlocks, Paging, Process Scheduling, and Synchronization.</p>
+                        <button class="btn btn-outline">View Modules</button>
+                    </div>
+                    <div class="card">
+                        <h3>DBMS</h3>
+                        <p>Normalization, SQL Queries, Transactions (ACID), and Indexing.</p>
+                        <button class="btn btn-outline">View Modules</button>
+                    </div>
+                    <div class="card">
+                        <h3>Computer Networks</h3>
+                        <p>OSI Model, TCP/UDP, IP Addressing, and Subnetting.</p>
+                        <button class="btn btn-outline">View Modules</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="prep-hr" class="prep-content">
+                <div class="grid">
+                    <div class="card">
+                        <h3>Common HR Questions</h3>
+                        <p>"Tell me about yourself", Strengths/Weaknesses, and Career Goals.</p>
+                        <button class="btn btn-outline">Read Guide</button>
+                    </div>
+                    <div class="card">
+                        <h3>Behavioral (STAR Method)</h3>
+                        <p>How to format answers for Situation, Task, Action, Result.</p>
+                        <button class="btn btn-outline">Read Guide</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Hiring Process -->
+        <section id="companies" class="view">
+            <div class="section-title">
+                <h1>Company Specific Hiring Process</h1>
+                <p>Know exactly what to expect before applying.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="badge">Product</div>
+                    <h3>Amazon</h3>
+                    <p><strong>Eligibility:</strong> BE/B.Tech (CS/IT/Elex) with 7.0+ CGPA</p>
+                    <p><strong>Rounds:</strong> 1x Online Assessment, 3x Technical (DSA + System Design), 1x Bar Raiser (LP)</p>
+                    <button class="btn btn-outline">Detailed Syllabus</button>
+                </div>
+                <div class="card">
+                    <div class="badge">Service</div>
+                    <h3>TCS Digital / Prime</h3>
+                    <p><strong>Eligibility:</strong> All engineering branches with 70%+ academic record</p>
+                    <p><strong>Exam Pattern:</strong> NQT (Aptitude + Advanced Coding), Technical + HR Interview</p>
+                    <button class="btn btn-outline">Detailed Syllabus</button>
+                </div>
+                <div class="card">
+                    <div class="badge">Product</div>
+                    <h3>Google</h3>
+                    <p><strong>Eligibility:</strong> Open to all tech freshers</p>
+                    <p><strong>Rounds:</strong> Screening, 4-5x Technical (Strictly DSA), 1x Googliness (Culture Fit)</p>
+                    <button class="btn btn-outline">Detailed Syllabus</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- DSA Prep Sheet -->
+        <section id="dsa" class="view">
+            <div class="section-title">
+                <h1>Dedicated DSA Prep Sheet</h1>
+                <p>Curated 100+ problems from Arrays to Dynamic Programming to crack any tech interview.</p>
+            </div>
+
+            <!-- Topic 1 -->
+            <div>
+                <div class="topic-row">
+                    <div style="flex: 1;">
+                        <div class="topic-info">
+                            <h4>Arrays & Hashing (15 Problems)</h4>
+                            <p>Build your fundamentals with Hashmaps and Arrays.</p>
+                        </div>
+                    </div>
+                    <div class="topic-actions">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" data-progress="60"></div>
+                        </div>
+                        <button class="btn btn-outline" data-target="table-arrays">Solve</button>
+                    </div>
+                </div>
+                <div class="table-container" id="table-arrays">
+                    <table>
+                        <tr>
+                            <th>Status</th>
+                            <th>Problem</th>
+                            <th>Difficulty</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td>✅</td>
+                            <td>Two Sum</td>
+                            <td class="difficulty-easy">Easy</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                        <tr>
+                            <td>⏳</td>
+                            <td>Group Anagrams</td>
+                            <td class="difficulty-medium">Medium</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                        <tr>
+                            <td>❌</td>
+                            <td>Longest Consecutive Sequence</td>
+                            <td class="difficulty-medium">Medium</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Topic 2 -->
+            <div style="margin-top: 1rem;">
+                <div class="topic-row">
+                    <div style="flex: 1;">
+                        <div class="topic-info">
+                            <h4>Linked Lists & Fast/Slow Pointers (10 Problems)</h4>
+                            <p>Master traversing dynamically allocated memory nodes.</p>
+                        </div>
+                    </div>
+                    <div class="topic-actions">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" data-progress="20"></div>
+                        </div>
+                        <button class="btn btn-outline" data-target="table-ll">Solve</button>
+                    </div>
+                </div>
+                <div class="table-container" id="table-ll">
+                    <table>
+                        <tr>
+                            <th>Status</th>
+                            <th>Problem</th>
+                            <th>Difficulty</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td>✅</td>
+                            <td>Reverse Linked List</td>
+                            <td class="difficulty-easy">Easy</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                        <tr>
+                            <td>❌</td>
+                            <td>Merge K Sorted Lists</td>
+                            <td class="difficulty-hard">Hard</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Topic 3 -->
+            <div style="margin-top: 1rem;">
+                <div class="topic-row">
+                    <div style="flex: 1;">
+                        <div class="topic-info">
+                            <h4>Trees & Graphs (25 Problems)</h4>
+                            <p>BFS, DFS, and topological sort essentials.</p>
+                        </div>
+                    </div>
+                    <div class="topic-actions">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" data-progress="0"></div>
+                        </div>
+                        <button class="btn btn-outline" data-target="table-trees">Solve</button>
+                    </div>
+                </div>
+                <div class="table-container" id="table-trees">
+                    <table>
+                        <tr>
+                            <th>Status</th>
+                            <th>Problem</th>
+                            <th>Difficulty</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td>❌</td>
+                            <td>Invert Binary Tree</td>
+                            <td class="difficulty-easy">Easy</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                        <tr>
+                            <td>❌</td>
+                            <td>Word Ladder</td>
+                            <td class="difficulty-hard">Hard</td>
+                            <td><a href="#" class="btn btn-outline">Solve</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 LMT JOBS. Built for interview success.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
